@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <!-- Viewport otimizado para iOS (safe-areas e escala correta) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Redline Agency | Parceria para Criadores</title>
+    <title>Redline Media | Parceria para Criadores</title>
     <meta name="description" content="Monetize seus stories com uma parceria simples, rastreável e pronta para postar.">
     
     <style>
@@ -31,6 +31,7 @@
             --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             
             --nav-height: 70px;
+            --top-bar-height: 38px; /* Altura do roller fixo */
         }
 
         /* ================= RESET & BASE ================= */
@@ -216,11 +217,27 @@
 
         .preloader-logo span { color: var(--primary-red); }
 
+        .preloader-copy {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-top: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards 0.3s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
         .preloader-line {
             width: 0%;
             height: 3px;
             background-color: var(--primary-red);
-            margin-top: 10px;
+            margin-top: 20px;
             animation: loadLine 1.5s cubic-bezier(0.8, 0, 0.2, 1) forwards;
         }
 
@@ -233,7 +250,7 @@
         /* ================= NAVBAR ================= */
         .navbar {
             position: fixed;
-            top: 0; left: 0;
+            top: var(--top-bar-height); left: 0;
             width: 100%;
             height: var(--nav-height);
             display: flex;
@@ -244,6 +261,7 @@
         }
 
         .navbar.scrolled {
+            top: 0; /* Sobe para o topo quando o roller rolar para fora da tela */
             background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -305,7 +323,7 @@
             min-height: 100svh; /* Otimizado para mobile Safari */
             display: flex;
             align-items: center;
-            padding-top: var(--nav-height);
+            padding-top: calc(var(--nav-height) + var(--top-bar-height));
             overflow: hidden;
         }
 
@@ -368,6 +386,107 @@
             0% { transform: translateY(0px) scale(1); }
             50% { transform: translateY(-30px) scale(1.05); }
             100% { transform: translateY(0px) scale(1); }
+        }
+
+        /* ================= ROLLERS (MARQUEES) ================= */
+        .roller-wrapper {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            background-color: var(--primary-red);
+            color: var(--white);
+            height: var(--top-bar-height);
+        }
+
+        .roller-wrapper.top-bar {
+            position: absolute; /* Fica no topo mas rola com a página */
+            top: 0;
+            left: 0;
+            z-index: 1005;
+        }
+
+        .roller-wrapper.dark {
+            background-color: var(--black);
+            color: var(--primary-red);
+            height: 50px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .roller-track {
+            display: inline-flex;
+            animation: scroll-left 25s linear infinite;
+        }
+
+        .roller-wrapper.dark .roller-track {
+            animation: scroll-left 35s linear infinite;
+        }
+
+        .roller-item {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .roller-wrapper.dark .roller-item {
+            font-size: 1.1rem;
+            padding: 0 3rem;
+        }
+
+        .roller-icon {
+            font-size: 0.8em;
+            opacity: 0.5;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 4rem 24px 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-logo {
+            font-weight: 900;
+            font-size: 1.8rem;
+            letter-spacing: -0.05em;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .footer-logo span { color: var(--primary-red); }
+
+        .footer p {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            color: #555;
+            font-size: 0.85rem;
         }
 
         /* ================= CARDS & GRIDS ================= */
@@ -720,21 +839,40 @@
     <!-- [EDITAR] PRELOADER -->
     <!-- Remova este bloco inteiro se não desejar o preloader -->
     <div id="preloader">
-        <div class="preloader-logo">REDLINE<span>.</span></div>
+        <div class="preloader-logo">REDLINE<span>MEDIA.</span></div>
+        <p class="preloader-copy">Elevando o Padrão da Influência Digital</p>
         <div class="preloader-line"></div>
+    </div>
+
+    <!-- ROLLER ABSOLUTO NO TOPO (Rola para a Esquerda) -->
+    <div class="roller-wrapper top-bar">
+        <div class="roller-track">
+            <!-- Conteúdo duplicado para efeito infinito -->
+            <div class="roller-item">CONEXÃO AUTÊNTICA <span class="roller-icon">✦</span></div>
+            <div class="roller-item">PARCERIAS REAIS <span class="roller-icon">✦</span></div>
+            <div class="roller-item">CREATORS & MARCAS <span class="roller-icon">✦</span></div>
+            <div class="roller-item">INFLUÊNCIA COM PROPÓSITO <span class="roller-icon">✦</span></div>
+            <div class="roller-item">ESTRATÉGIA DE CONTEÚDO <span class="roller-icon">✦</span></div>
+            <!-- Duplicação para loop -->
+            <div class="roller-item">CONEXÃO AUTÊNTICA <span class="roller-icon">✦</span></div>
+            <div class="roller-item">PARCERIAS REAIS <span class="roller-icon">✦</span></div>
+            <div class="roller-item">CREATORS & MARCAS <span class="roller-icon">✦</span></div>
+            <div class="roller-item">INFLUÊNCIA COM PROPÓSITO <span class="roller-icon">✦</span></div>
+            <div class="roller-item">ESTRATÉGIA DE CONTEÚDO <span class="roller-icon">✦</span></div>
+        </div>
     </div>
 
     <!-- [EDITAR] NAVBAR -->
     <header class="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">REDLINE<span>.</span></a>
+            <a href="#" class="logo">REDLINE<span>MEDIA.</span></a>
             <div class="nav-links">
                 <a href="#como-funciona">Como funciona</a>
                 <a href="#objecoes">Benefícios</a>
                 <a href="#faq">FAQ</a>
             </div>
             <!-- [EDITAR] Link do CTA da Navbar -->
-            <a href="https://instagram.com/redlineagency" target="_blank" class="btn nav-cta">Chama a Redline</a>
+            <a href="https://www.instagram.com/redlinemedia.dgt/" target="_blank" class="btn nav-cta">Chama a Redline</a>
         </div>
     </header>
 
@@ -749,7 +887,7 @@
                 
                 <div class="hero-buttons">
                     <!-- [EDITAR] Link do botão principal -->
-                    <a href="https://instagram.com/redlineagency" target="_blank" class="btn btn-primary">
+                    <a href="https://www.instagram.com/redlinemedia.dgt/" target="_blank" class="btn btn-primary">
                         Quero minha campanha
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
@@ -812,7 +950,24 @@
         <div class="cta-banner texture-diagonal">
             <h3>Preparado para o próximo nível?</h3>
             <p>Se o seu perfil se encaixa, temos uma campanha te esperando.</p>
-            <a href="https://instagram.com/redlineagency" target="_blank" class="btn btn-primary">Receber proposta no Instagram</a>
+            <a href="https://www.instagram.com/redlinemedia.dgt/" target="_blank" class="btn btn-primary">Receber proposta no Instagram</a>
+        </div>
+    </div>
+
+    <!-- ROLLER 2 NO MEIO (Rola para a Direita - reverse) -->
+    <div class="roller-wrapper dark" style="margin-top: 4rem;">
+        <div class="roller-track" style="animation-direction: reverse;">
+            <div class="roller-item">CAMPANHAS PERSONALIZADAS <span class="roller-icon">❖</span></div>
+            <div class="roller-item">FLUXO SIMPLIFICADO <span class="roller-icon">❖</span></div>
+            <div class="roller-item">SUPORTE DEDICADO <span class="roller-icon">❖</span></div>
+            <div class="roller-item">TRANSPARÊNCIA TOTAL <span class="roller-icon">❖</span></div>
+            <div class="roller-item">RESPEITO À AUDIÊNCIA <span class="roller-icon">❖</span></div>
+            <!-- Duplicação para loop -->
+            <div class="roller-item">CAMPANHAS PERSONALIZADAS <span class="roller-icon">❖</span></div>
+            <div class="roller-item">FLUXO SIMPLIFICADO <span class="roller-icon">❖</span></div>
+            <div class="roller-item">SUPORTE DEDICADO <span class="roller-icon">❖</span></div>
+            <div class="roller-item">TRANSPARÊNCIA TOTAL <span class="roller-icon">❖</span></div>
+            <div class="roller-item">RESPEITO À AUDIÊNCIA <span class="roller-icon">❖</span></div>
         </div>
     </div>
 
@@ -911,7 +1066,24 @@
         <div class="cta-banner" style="background: var(--primary-red); border-radius: 24px;">
             <h3 style="color: var(--white);">Curtiu o formato?</h3>
             <p style="color: rgba(255,255,255,0.8);">Mande uma DM e vamos fazer um teste sem compromisso.</p>
-            <a href="https://instagram.com/redlineagency" target="_blank" class="btn btn-white">Testar uma parceria</a>
+            <a href="https://www.instagram.com/redlinemedia.dgt/" target="_blank" class="btn btn-white">Testar uma parceria</a>
+        </div>
+    </div>
+
+    <!-- ROLLER 3 ANTES DO FAQ (Rola para a Esquerda) -->
+    <div class="roller-wrapper dark" style="margin: 4rem 0;">
+        <div class="roller-track">
+            <div class="roller-item text-red">MONETIZAÇÃO SAUDÁVEL <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">SEM BUROCRACIA <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">FOCO NO SEU PERFIL <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">CRESCIMENTO MÚTUO <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">VALORIZAÇÃO DO CRIADOR <span class="roller-icon">●</span></div>
+            <!-- Duplicação para loop -->
+            <div class="roller-item text-red">MONETIZAÇÃO SAUDÁVEL <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">SEM BUROCRACIA <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">FOCO NO SEU PERFIL <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">CRESCIMENTO MÚTUO <span class="roller-icon">●</span></div>
+            <div class="roller-item text-red">VALORIZAÇÃO DO CRIADOR <span class="roller-icon">●</span></div>
         </div>
     </div>
 
@@ -958,18 +1130,30 @@
     <!-- [EDITAR] CTA FINAL -->
     <section class="cta-final reveal">
         <div class="container">
-            <h2>Chama a <span class="text-red">Redline</span></h2>
+            <h2>Chama a <span class="text-red">Redline Media</span></h2>
             <p class="section-subtitle" style="margin-bottom: 2rem;">Envie uma DM no nosso Instagram com a palavra <strong>PARCERIA</strong>.<br>Nossa equipe vai analisar seu perfil e enviar a melhor campanha.</p>
-            <a href="https://instagram.com/redlineagency" target="_blank" class="btn btn-primary" style="font-size: 1.2rem; padding: 20px 48px;">
+            <a href="https://www.instagram.com/redlinemedia.dgt/" target="_blank" class="btn btn-primary" style="font-size: 1.2rem; padding: 20px 48px;">
                 Falar com a Redline
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             </a>
         </div>
     </section>
 
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="footer-logo">REDLINE<span>MEDIA.</span></a>
+            <p>Conectamos grandes criadores às melhores campanhas de conversão. Estratégia, suporte e resultados reais.</p>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Redline Media. Todos os direitos reservados.</span>
+                <a href="https://www.instagram.com/redlinemedia.dgt/" target="_blank" style="color: var(--medium-gray); text-decoration: none;">Instagram Oficial</a>
+            </div>
+        </div>
+    </footer>
+
     <!-- [EDITAR] FLOATING CTA MOBILE -->
     <div class="floating-cta">
-        <a href="https://instagram.com/redlineagency" target="_blank" class="floating-btn">
+        <a href="https://www.instagram.com/redlinemedia.dgt/" target="_blank" class="floating-btn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             Chama a Redline
         </a>
